@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  # Calls the shared scanner pinned to v1.
+  # Gets the v1 scanner — 4 basic secret patterns.
+  security-scan-v1:
+    name: Security scan (shared@v1)
+    uses: ilyaka-gmx/shared-workflows/.github/workflows/security-scan.yml@v1
+
+  # Calls the exact same workflow, pinned to v2.
+  # Gets the v2 scanner — 47 patterns + TODO/FIXME + CVE hints.
+  # No inputs differ — the behavior difference comes entirely from the
+  # scanner action code at that ref, self-identified via OIDC token.
+  security-scan-v2:
+    name: Security scan (shared@v2)
+    uses: ilyaka-gmx/shared-workflows/.github/workflows/security-scan.yml@v2
