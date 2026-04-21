@@ -17,6 +17,9 @@ jobs:
   security-scan-v1:
     name: Security scan (shared@v1)
     uses: ilyaka-gmx/shared-workflows/.github/workflows/security-scan.yml@v1
+    permissions:
+      contents: read
+      id-token: write
 
   # Calls the exact same workflow, pinned to v2.
   # Gets the v2 scanner — 47 patterns + TODO/FIXME + CVE hints.
@@ -25,3 +28,6 @@ jobs:
   security-scan-v2:
     name: Security scan (shared@v2)
     uses: ilyaka-gmx/shared-workflows/.github/workflows/security-scan.yml@v2
+    permissions:
+      contents: read
+      id-token: write
